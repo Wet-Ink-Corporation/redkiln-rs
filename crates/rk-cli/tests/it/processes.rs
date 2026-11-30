@@ -623,10 +623,14 @@ fn every_human_kind_a_lane_demands_is_attached_by_exactly_one_question() {
     // 2026-10-18 after S8J-C1-ITEMS: `rolling-deploy`'s `applicable_if` (`blast_radius < med or
     // rigor < recommended or ...`) is decided by `blast_radius < med` over
     // `rk-story-harden-spike-pack`'s facets before it reads `rigor`, so `story/release` selects
-    // and only `story/design` refuses.)*
+    // and only `story/design` refuses.)* *(Dated 2026-11-30, Ryan; D21-185, resolving D14 of
+    // `spikes/plans/s8-repro-pair-route-2026-11-08.md` by its option (a): the story item now
+    // declares `novelty = "low"`, so `story/design`'s `novelty >= high` row reads a value and no
+    // stage refuses. Re-pinned to the measured empty set [measured 2026-11-30]; a stage that newly
+    // refuses still fails here.)*
+    let none: [&str; 0] = [];
     assert_eq!(
-        refused,
-        ["story/design"],
+        refused, none,
         "PREMISE: the stages whose selection refuses over the shipped lanes"
     );
     assert!(

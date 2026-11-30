@@ -28,6 +28,11 @@ criticality  = "low"
 blast_radius = "low"
 size         = "low"
 external_dep = false
+# *(dated 2026-11-30, Ryan; D21-185, resolving D14 of spikes/plans/s8-repro-pair-route-2026-11-08.md by its option (a).)*
+# `novelty` is a `source = "human"` axis that story.toml's `[[stage.design.require]] when = "novelty >= high"` reads.
+# Unset, the run stopped entering design with "ordering against null at \"novelty\"" (rc 3); no gate opens for it.
+# Low, as for the other facets: the item brings an existing pack to a contract two packs already meet.
+novelty      = "low"
 
 [trial]
 activity = "tag-release"

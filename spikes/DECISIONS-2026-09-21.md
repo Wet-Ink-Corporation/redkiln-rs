@@ -8346,3 +8346,26 @@ decision.
 *(dated 2026-11-28, Ryan; D21-163 step 4, D21-184. Written by Claude in the s8 thread, as for `-3` to `-8`, on Ryan's instruction of 2026-11-28.)* The fix item minted a ninth time after `rk-fix-doctor-margin-8`'s closeout halt
 
 reserved-fix-item: rk-fix-doctor-margin-9 rk-cli:doctor::rules::margin
+
+## D21-185 · `s8`: the story item declares `novelty = "low"` (D14, option (a))
+
+**What happened.** The story run (`rk-story-harden-spike-pack`, frozen `1fb3fb7`) passed triage, analysis and
+specification. The old story run's triage gate (`5993d0f`, bound to tree `478069`) was voided by an answer over the new
+tree, a fresh reach-2 gate opened and was answered `text`, and `draft.accept` was answered `accept`. Entering design, the
+run exited 3 before any dispatch: `story.toml: stage.design.require[2]: ordering against null at "novelty"`.
+`novelty` is a `source = "human"` axis and the item never declared it. This was D14 of
+`spikes/plans/s8-repro-pair-route-2026-11-08.md`, left open as "add `novelty` to the item before its run, or let the
+`unknown_facet:novelty` gate ask". The second option does not happen: the evaluator refuses an ordering over a null and
+no gate opens.
+
+**The ruling** (Ryan Britton, 2026-11-30, "go ahead", then the card "Re-pin to [] (Recommended)"). D14 takes option (a):
+`.redkiln/items/rk-story-harden-spike-pack.toml` declares `novelty = "low"`, low for the reason its other facets are low.
+`processes::every_human_kind_a_lane_demands_is_attached_by_exactly_one_question` pinned `story/design` as the one
+refusing stage, naming this gap. It is re-pinned to the measured empty set, and a stage that newly refuses still fails
+it. The demanded human roots are unchanged (`BugReport`, `IntakeRecord`). The item is under `.redkiln`, so the story's
+frozen sha moves: CI, step 1b and the `ci` and `story-item` evidence lines are re-recorded at the new sha before the next
+paid launch. The existing story run is relaunched rather than archived, because `run` reads the item's facets from the
+checkout at each launch (`crates/rk-cli/src/verbs/run.rs`:1509). If that relaunch refuses, D21-163 steps 1-3 apply.
+The fix item's closed run and its frozen `1fb3fb7` are untouched.
+
+*(Written by Claude in the s8 thread on Ryan's instruction of 2026-11-30.)*
