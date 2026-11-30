@@ -543,7 +543,9 @@ fn story_script() -> BTreeMap<Key, Response> {
             }),
         ),
         (
-            key("docs-update@5", "write", 0),
+            // *(dated 2026-11-30; D21-186.)* Re-keyed `docs-update@5` -> `@6` (its `write` gained
+            // a `task` literal); the responses are unchanged.
+            key("docs-update@6", "write", 0),
             Response::of(&lane::Docs {
                 quadrant: lane::DocsQuadrant::Reference,
                 files: vec![STORY_DOC.to_owned()],
@@ -554,7 +556,7 @@ fn story_script() -> BTreeMap<Key, Response> {
             .writing(STORY_DOC, STORY_DOC_TEXT),
         ),
         (
-            key("docs-update@5", "self-check", 0),
+            key("docs-update@6", "self-check", 0),
             Response::of(&self_check("docs-diataxis")),
         ),
         // *(dated 2026-11-08; ADR-0205, proposed; plan test 20, Decision D9.)* Re-keyed

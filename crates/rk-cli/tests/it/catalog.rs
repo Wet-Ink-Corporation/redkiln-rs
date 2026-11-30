@@ -217,3 +217,49 @@ fn no_test_selection_reads_a_read_only_roles_output() {
          rc 14): the source step's card grants neither Write nor Edit"
     );
 }
+
+/// **`docs-update`'s `write` is told it writes documentation, not the change.** *(Dated 2026-11-30,
+/// s8; D21-186, the operator's card.)* The 2026-11-30 story run of `rk-story-harden-spike-pack`
+/// stopped at exit 20 (the 40-dispatch cap): `docs-update@5` runs first in `implement`
+/// (`method_rank` 5), and its `write` step, handed only the Spec and the implementer card, wrote the
+/// story's code and tests (`spikes/p9/packs/spike.toml`, `pack_validation.rs`). `tdd`'s `red` then
+/// found every criterion already holding and looped `red` -> `red-named` until the cap. The step
+/// now carries a `task` literal, as `tdd`'s agent steps do (ADR-0205), that confines it to
+/// documentation and leaves the change to the implement loop.
+#[test]
+fn docs_update_write_is_told_not_to_implement_the_spec() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let catalog = Catalog::from_dir(&root.join(".redkiln").join("catalog"))
+        .unwrap_or_else(|e| panic!("the shipped catalog loads: {e}"));
+    let activity = catalog
+        .activities()
+        .iter()
+        .find(|a| a.id == "docs-update")
+        .unwrap_or_else(|| panic!("PREMISE: the shipped catalog carries `docs-update`"));
+    let write = activity
+        .steps
+        .iter()
+        .find(|s| s.id == "write")
+        .unwrap_or_else(|| panic!("PREMISE: `docs-update` has its `write` step"));
+    assert_eq!(
+        write.kind,
+        StepKind::Agent,
+        "PREMISE: `write` is an agent step"
+    );
+    let Some(InputValue::Text(task)) = write.inputs.get("task") else {
+        panic!(
+            "`docs-update`'s `write` carries no `task` literal: an implementer handed only the Spec implements it (the 2026-11-30 rc 20)"
+        );
+    };
+    for phrase in [
+        "Do not implement the spec",
+        "production code",
+        "tests",
+        "implement loop",
+    ] {
+        assert!(
+            task.contains(phrase),
+            "`docs-update`'s `write` task does not say {phrase:?}: {task}"
+        );
+    }
+}

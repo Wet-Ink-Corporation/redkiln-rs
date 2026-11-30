@@ -8369,3 +8369,34 @@ checkout at each launch (`crates/rk-cli/src/verbs/run.rs`:1509). If that relaunc
 The fix item's closed run and its frozen `1fb3fb7` are untouched.
 
 *(Written by Claude in the s8 thread on Ryan's instruction of 2026-11-30.)*
+
+## D21-186 · `s8`: `docs-update@6` writes documentation only; the story re-minted as `rk-story-harden-spike-pack-2`
+
+**What happened.** The story relaunch at `8604fb1` (launch record `20261130T185029.475993400Z-run.txt`) passed design
+and planning and stopped in `implement` at rc 20: `item rk-story-harden-spike-pack has made 40 dispatches and the
+pack's appetite.dispatches is 40`. `docs-update@5` runs first in `implement` (`method_rank` 5). Its `write` step, handed
+only the Spec and the implementer card, wrote the story's change: `spikes/p9/packs/spike.toml` +756 and
+`crates/rk-kernel/tests/it/pack_validation.rs` +397, at `920bda4` on `rk-run/rk-story-harden-spike-pack` (`5b74a61`).
+`tdd-red-green-refactor@4`'s `red` then found all ten criteria holding, wrote no test, and `red-named` looped back to
+`red` (`on_false = { to = "red", max = 2 }`): 31 dispatches over three passes until the cap refused the next one. The
+cap cannot be raised in-run (AC-389; DECISIONS-2026-09-14 D-13), and the first id's dispatch rows stay in the live store
+(D21-163 step 3), so that id cannot run again.
+
+**The ruling** (Ryan Britton, 2026-11-30, the card "Fix docs-update, new item (Recommended)"):
+1. `docs-update@6`: `write` carries a `task` literal confining it to documentation and leaving the change to the
+   implement loop, as `tdd`'s agent steps carry theirs (ADR-0205). `.redkiln/CHANGELOG.md` row;
+   `catalog::docs_update_write_is_told_not_to_implement_the_spec` guards it; `lane_proof`'s two keys re-keyed `@5` →
+   `@6`, responses unchanged.
+2. The failed run takes D21-163's story route, steps 1-3: `PROGRESS.md` row 8 (the operator's), the ref archived at
+   `refs/archive/s8-failed-2026-11-30/rk-story-harden-spike-pack`, the store copied to
+   `.git/redkiln/archive/2026-11-30-rk-story-harden-spike-pack/`, the live store left in place. `920bda4`'s change is
+   never merged or cherry-picked; it stays only as archived evidence.
+3. The re-run is the operator's decision, taken here: `.redkiln/items/rk-story-harden-spike-pack-2.toml`, the first
+   item's lines under a new id, with its IntakeRecord copied. The first item's file stays (Checkpoint 8j (3) reads it)
+   and gains one dated line naming the archive. The frozen sha moves: CI, step 1b and new `ci` and
+   `story-item rk-story-harden-spike-pack-2` evidence lines before the paid launch.
+
+Not changed: `tdd`'s behaviour when every criterion already holds (it loops to its `max` and spends a dispatch per
+criterion per pass). That is a follow-up issue, not a v1 blocker once `docs-update` no longer pre-empts the loop.
+
+*(Written by Claude in the s8 thread on Ryan's instruction of 2026-11-30.)*

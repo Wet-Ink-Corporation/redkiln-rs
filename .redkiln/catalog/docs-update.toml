@@ -1,7 +1,7 @@
 # reach: (docs, implement, optional) — require row "kind == docs" → Docs; (story, implement, recommended) as a by-product row
 [activity]
 id           = "docs-update"
-version      = 5   # bumped 2026-09-29 (s8g, D21-126; ADR-0072; .redkiln/CHANGELOG.md docs-update@5)
+version      = 6   # bumped 2026-11-30 (s8, D21-186; .redkiln/CHANGELOG.md docs-update@6); was 5 (2026-09-29, s8g, D21-126; ADR-0072)
 stage        = "implement"
 provides     = ["Docs", "Changeset"]   # P6 run1 fix: docs release needs a Changeset
 requires     = ["Spec", "Changeset?"]
@@ -20,7 +20,9 @@ rationale    = "Diátaxis: every change lands its docs in the right quadrant; th
 id      = "write"
 kind    = "agent"
 role    = "implementer"
-inputs  = { spec = "artifact:Spec", change = "artifact:Changeset?", checklist = "checklist:docs-diataxis" }
+# Dated 2026-11-30 (D21-186): `write` runs first in `implement` (method_rank 5); handed only the Spec, it implemented
+# the story (the 2026-11-30 rc 20). The `task` literal confines it to documentation, as `tdd`'s steps carry theirs.
+inputs  = { task = "Documentation step: write or update only the documentation (Markdown and other prose files) that describes the behaviour the spec (spec) asks for, in the right Diataxis quadrant, and list those files in files. Do not implement the spec: do not change production code, tests, configuration, packs or other data files. The implement loop makes the change itself, after this step.", spec = "artifact:Spec", change = "artifact:Changeset?", checklist = "checklist:docs-diataxis" }
 outputs = "value:Docs"
 timeout_secs = "${toolchain.implement_timeout}"
 retry   = { max = 2 }
