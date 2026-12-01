@@ -562,17 +562,19 @@ fn story_script() -> BTreeMap<Key, Response> {
         // *(dated 2026-11-08; ADR-0205, proposed; plan test 20, Decision D9.)* Re-keyed
         // `tdd-red-green-refactor@3` -> `@4`; the responses are unchanged.
         (
-            key("tdd-red-green-refactor@4", "red", 0),
+            // *(dated 2026-11-30; D21-187.)* Re-keyed `tdd-red-green-refactor@4` -> `@5` (its agent
+            // steps' `task` literals now ask for the runner's test name); the responses are unchanged.
+            key("tdd-red-green-refactor@5", "red", 0),
             Response::of(&impl_report(&[STORY_RED_NAME], &[STORY_RED_PATH]))
                 .writing(STORY_RED_PATH, STORY_RED_TEST),
         ),
         (
-            key("tdd-red-green-refactor@4", "green", 0),
+            key("tdd-red-green-refactor@5", "green", 0),
             Response::of(&impl_report(&[], &["crates/rk-lane-fixture/src/lib.rs"]))
                 .writing("crates/rk-lane-fixture/src/lib.rs", FIXED_LIB),
         ),
         (
-            key("tdd-red-green-refactor@4", "refactor", 0),
+            key("tdd-red-green-refactor@5", "refactor", 0),
             Response::of(&impl_report(&[], &[])),
         ),
         (key("adversarial-review@4", "review", 0), no_findings()),

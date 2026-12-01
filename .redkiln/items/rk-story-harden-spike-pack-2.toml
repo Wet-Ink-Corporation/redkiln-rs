@@ -21,6 +21,7 @@
 # measured what `external_dep = true` and `blast_radius = "med"` would add), not to make the run
 # cheap. `[trial] activity = "tag-release"` is ADR-0195 decision 4's spelling (s8j section 8j.1(e);
 # D21-46 R4: two trials, each one run of one activity).
+# *(dated 2026-11-30, Ryan; D21-187.)* Its run stopped at rc 10 in `implement`; archived at `refs/archive/s8-failed-2026-11-30/rk-story-harden-spike-pack-2` and `.git/redkiln/archive/2026-11-30-rk-story-harden-spike-pack-2/` (D21-163 steps 1-3); re-minted as `rk-story-harden-spike-pack-3`.
 id    = "rk-story-harden-spike-pack-2"
 kind  = "story"
 stage = "triage"

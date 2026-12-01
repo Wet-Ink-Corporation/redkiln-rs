@@ -8400,3 +8400,30 @@ Not changed: `tdd`'s behaviour when every criterion already holds (it loops to i
 criterion per pass). That is a follow-up issue, not a v1 blocker once `docs-update` no longer pre-empts the loop.
 
 *(Written by Claude in the s8 thread on Ryan's instruction of 2026-11-30.)*
+
+## D21-187 · `s8`: `tdd-red-green-refactor@5` names tests as the runner prints them; the story re-minted as `rk-story-harden-spike-pack-3`
+
+**What happened.** The `rk-story-harden-spike-pack-2` relaunch (launch record `20261201T025715.003729900Z-run.txt`), after
+the operator answered `draft.accept` with `accept`, passed design and planning and stopped in `implement` at rc 10.
+`tdd-red-green-refactor@4`'s `red` committed tests for AC1-AC5 and AC9 in
+`crates/rk-kernel/tests/it/spike_pack_hardening.rs` (`d9a34db` on `rk-run/rk-story-harden-spike-pack-2`), but its task
+literal said "a bare test path", and the agent listed each test as `<file>.rs::<name>` (and once as `a.rs`).
+`red-verify` passed those to nextest as filters; nextest matched no test and exited 4, which `nextest-lines@0.9.146`
+classes as Unverifiable, never green (D21-43 N4), so the step failed the run instead of looping back to `red`.
+
+**The ruling** (Ryan Britton, 2026-11-30, the card "Fix tdd prompt, new item (Recommended)"):
+1. `tdd-red-green-refactor@5`: the `task` literals of `red`, `green` and `refactor` ask for the name the test runner
+   prints, never a file path. `.redkiln/CHANGELOG.md` row; `catalog::tdd_agent_steps_name_tests_by_runner_name_not_file_path`
+   guards it (red against v4); `lane_proof`'s keys re-keyed `@4` → `@5`, responses unchanged.
+2. The failed run takes D21-163's story route, steps 1-3, as D21-186's did: `PROGRESS.md` row 8 (the operator's), the
+   ref archived at `refs/archive/s8-failed-2026-11-30/rk-story-harden-spike-pack-2`, the store copied to
+   `.git/redkiln/archive/2026-11-30-rk-story-harden-spike-pack-2/`, the live store left in place.
+3. The re-run, the operator's decision taken here: `.redkiln/items/rk-story-harden-spike-pack-3.toml` and its
+   IntakeRecord, the second item's lines under a new id; the second item's file gains one dated line naming the archive.
+   The frozen sha moves: CI, step 1b and new `ci` and `story-item rk-story-harden-spike-pack-3` evidence lines before
+   the paid launch.
+
+Not changed: the Rust toolchain adapter still fails a zero-match selection as Unverifiable rather than returning it to
+the agent, and `repro-green-refactor@1` carries the same "bare test path" phrase. Both are follow-up issues.
+
+*(Written by Claude in the s8 thread on Ryan's instruction of 2026-11-30.)*
