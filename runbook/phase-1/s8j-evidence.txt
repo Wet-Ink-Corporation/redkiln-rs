@@ -198,3 +198,20 @@ mutant M-repro-aware-unselected killed 2026-11-29
 mutant M-step-class-silent killed 2026-11-29
 ci 46360784828 8604fb1899666f86c65abd17a104f7266821200a 2026-11-29
 story-item rk-story-harden-spike-pack 8604fb1899666f86c65abd17a104f7266821200a
+fixture-proofs cea22307100e153959b68e70a429c7b3824412a0 pass 2026-11-30
+mutant M-seed-record killed 2026-11-30
+mutant M-land-empty killed 2026-11-30
+mutant M-fixture-toolchain killed 2026-11-30
+mutant M-skip-empty-stage-trailer killed 2026-11-30
+mutant M-spec-digest-pre-render killed 2026-11-30
+mutant M-worktree-under-git killed 2026-11-30
+mutant M-attach-dropped killed 2026-11-30
+mutant M-hold-ignored killed 2026-11-30
+mutant M-hold-spent-refires killed 2026-11-30
+mutant M-hold-unordered-accepted killed 2026-11-30
+mutant M-repro-pair-ignored killed 2026-11-30
+mutant M-repro-place-noop killed 2026-11-30
+mutant M-repro-aware-unselected killed 2026-11-30
+mutant M-step-class-silent killed 2026-11-30
+ci 46533058025 1024fae004df2e4f6a23392fe1baa6a1beeea87a 2026-11-30
+story-item rk-story-harden-spike-pack-2 1024fae004df2e4f6a23392fe1baa6a1beeea87a
