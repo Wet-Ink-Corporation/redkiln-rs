@@ -263,3 +263,48 @@ fn docs_update_write_is_told_not_to_implement_the_spec() {
         );
     }
 }
+
+/// **`tdd`'s agent steps ask for the test's runner name, never a file path.** *(Dated 2026-11-30,
+/// s8; D21-187, the operator's card.)* The 2026-11-30 story run of `rk-story-harden-spike-pack-2`
+/// stopped at exit 10 in `implement`: `tdd-red-green-refactor@4`'s `red` task said "a bare test
+/// path", and the agent listed `crates/rk-kernel/tests/it/spike_pack_hardening.rs::ac9_…`.
+/// `red-verify` handed that to nextest as a filter, nextest matched no test and exited 4, and the
+/// step failed as Unverifiable instead of looping back to `red`. Every agent step that fills
+/// `tests_added` now asks for the name the runner prints.
+#[test]
+fn tdd_agent_steps_name_tests_by_runner_name_not_file_path() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let catalog = Catalog::from_dir(&root.join(".redkiln").join("catalog"))
+        .unwrap_or_else(|e| panic!("the shipped catalog loads: {e}"));
+    let activity = catalog
+        .activities()
+        .iter()
+        .find(|a| a.id == "tdd-red-green-refactor")
+        .unwrap_or_else(|| panic!("PREMISE: the shipped catalog carries `tdd-red-green-refactor`"));
+    for step_id in ["red", "green", "refactor"] {
+        let step = activity
+            .steps
+            .iter()
+            .find(|s| s.id == step_id)
+            .unwrap_or_else(|| panic!("PREMISE: `tdd` has its `{step_id}` step"));
+        assert_eq!(
+            step.kind,
+            StepKind::Agent,
+            "PREMISE: `{step_id}` is an agent step"
+        );
+        let Some(InputValue::Text(task)) = step.inputs.get("task") else {
+            panic!("PREMISE: `tdd`'s `{step_id}` carries a `task` literal (ADR-0205)");
+        };
+        assert!(
+            !task.contains("bare test path"),
+            "`tdd`'s `{step_id}` still says \"bare test path\", which an agent reads as a file path \
+             (the 2026-11-30 rc 10): {task}"
+        );
+        for phrase in ["the name the test runner prints", "never a file path"] {
+            assert!(
+                task.contains(phrase),
+                "`tdd`'s `{step_id}` task does not say {phrase:?}: {task}"
+            );
+        }
+    }
+}
