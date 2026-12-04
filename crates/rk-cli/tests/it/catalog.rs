@@ -308,3 +308,48 @@ fn tdd_agent_steps_name_tests_by_runner_name_not_file_path() {
         }
     }
 }
+
+/// **`tdd`'s `green` pins every criterion that `red` skipped as already holding.** *(Dated
+/// 2026-12-04, s8; D21-188, the operator's card.)* `red` writes no test for a criterion that already
+/// holds, and nothing later wrote one: the 2026-12-04 run of `rk-story-harden-spike-pack-3` ended
+/// with no test for AC-6, whose verification asked for one, and `closure-record@2`'s audit failed
+/// `ac-covered` twice (exit 19). `green`, which reads the Spec and `red`'s outputs, now adds a
+/// passing test for each such criterion, so `red-check`'s all-red rule stays as it is.
+#[test]
+fn tdd_green_pins_the_criteria_red_skipped_as_already_holding() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let catalog = Catalog::from_dir(&root.join(".redkiln").join("catalog"))
+        .unwrap_or_else(|e| panic!("the shipped catalog loads: {e}"));
+    let activity = catalog
+        .activities()
+        .iter()
+        .find(|a| a.id == "tdd-red-green-refactor")
+        .unwrap_or_else(|| panic!("PREMISE: the shipped catalog carries `tdd-red-green-refactor`"));
+    let task_of = |step_id: &str| -> String {
+        let step = activity
+            .steps
+            .iter()
+            .find(|s| s.id == step_id)
+            .unwrap_or_else(|| panic!("PREMISE: `tdd` has its `{step_id}` step"));
+        let Some(InputValue::Text(task)) = step.inputs.get("task") else {
+            panic!("PREMISE: `tdd`'s `{step_id}` carries a `task` literal (ADR-0205)");
+        };
+        task.clone()
+    };
+    let red = task_of("red");
+    assert!(
+        red.contains("the green step then adds a passing test for it"),
+        "`tdd`'s `red` does not hand an already-holding criterion on to `green`: {red}"
+    );
+    let green = task_of("green");
+    for phrase in [
+        "red wrote no test for because it already held",
+        "whose verification asks for a test",
+        "it must pass",
+    ] {
+        assert!(
+            green.contains(phrase),
+            "`tdd`'s `green` task does not say {phrase:?} (the 2026-12-04 rc 19): {green}"
+        );
+    }
+}
