@@ -55,6 +55,7 @@ fn fix_lane_with_an_improvising_implementer_lands_through_the_repro() {
         "tdd-red-green-refactor@3",
         "tdd-red-green-refactor@4",
         "tdd-red-green-refactor@5",
+        "tdd-red-green-refactor@6",
     ]
     .iter()
     .map(|a| key(a, "red", 0))
@@ -139,7 +140,7 @@ fn fix_lane_with_an_improvising_implementer_lands_through_the_repro() {
 fn story_lane_red_with_a_bad_test_name_is_reprompted_as_schema() {
     let repo = rig::fixture();
     let root = repo.path();
-    let red = key("tdd-red-green-refactor@5", "red", 0);
+    let red = key("tdd-red-green-refactor@6", "red", 0);
     let mut script = story_script();
     let good = script
         .remove(&red)
@@ -167,7 +168,7 @@ fn story_lane_red_with_a_bad_test_name_is_reprompted_as_schema() {
         "the story lane lands"
     );
     assert_eq!(schema_failures(root, STORY_ITEM), 1, "one schema failure");
-    let refused = harness.input_of("tdd-red-green-refactor@5", "red", "refused");
+    let refused = harness.input_of("tdd-red-green-refactor@6", "red", "refused");
     let [text] = refused.as_slice() else {
         panic!("exactly the re-prompt carries `refused`: {refused:?}");
     };
@@ -176,7 +177,7 @@ fn story_lane_red_with_a_bad_test_name_is_reprompted_as_schema() {
         text.contains("story red test") && text.contains("BadToken"),
         "`refused` names the token and the refusal: {text}"
     );
-    let tests_added = harness.input_of("tdd-red-green-refactor@5", "green", "red");
+    let tests_added = harness.input_of("tdd-red-green-refactor@6", "green", "red");
     assert!(
         tests_added
             .iter()

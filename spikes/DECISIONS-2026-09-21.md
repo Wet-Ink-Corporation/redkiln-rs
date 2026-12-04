@@ -8427,3 +8427,33 @@ Not changed: the Rust toolchain adapter still fails a zero-match selection as Un
 the agent, and `repro-green-refactor@1` carries the same "bare test path" phrase. Both are follow-up issues.
 
 *(Written by Claude in the s8 thread on Ryan's instruction of 2026-11-30.)*
+
+## D21-188 · `s8`: `tdd-red-green-refactor@6`'s `green` pins the criteria `red` skipped; the story re-minted as `rk-story-harden-spike-pack-4`
+
+**What happened.** `rk-story-harden-spike-pack-3` ran under `tdd@5` from `3c17841`. `red` named its tests correctly,
+verify passed (1595 green, after two red whole-suite runs on unchanged trees, read as load flakes and relaunched by the
+operator), and the AC gates were answered `discriminates` (ruling wi-49c82f7bbd). Review raised one blocking finding:
+AC-6 (the pack's artifact kinds "now asserted by a mechanical check rather than left to inspection") had no test. The
+operator answered `override-approve` on Claude's recommendation. Release and operate passed, and closeout stopped at rc 19
+(launch record `20261204T175218.525818400Z-run.txt`): `closure-record@2`'s `clean` check failed after one loop-back,
+because both audits failed `ac-covered` (AC-6 had no test, and nothing called `pack_capability_routing_rule` for AC-1).
+The cause is `tdd`'s `red` task: "If the criterion already holds, write no test." AC-6's invariant held before the change,
+so no step ever wrote the test that was the criterion's deliverable. A review override does not satisfy the closure
+audit's coverage item. Claude's override recommendation missed that.
+
+**The ruling** (Ryan Britton, 2026-12-04, the card "Fix tdd red, re-mint -4"):
+1. `tdd-red-green-refactor@6`: `red` still writes no test for an already-holding criterion, which keeps `red-check`'s
+   all-red rule. `green`, which reads the Spec and `red`'s outputs, adds a passing test for each such criterion whose
+   verification asks for one. `.redkiln/CHANGELOG.md` row;
+   `catalog::tdd_green_pins_the_criteria_red_skipped_as_already_holding` guards it (red against v5); `lane_proof`'s keys
+   re-keyed `@5` → `@6`, responses unchanged.
+2. D21-163's story route, steps 1-3: `PROGRESS.md` row 8 (the operator's), the ref archived at
+   `refs/archive/s8-failed-2026-12-04/rk-story-harden-spike-pack-3`, the store copied to
+   `.git/redkiln/archive/2026-12-04-rk-story-harden-spike-pack-3/`, the live store left in place.
+3. The re-run: `.redkiln/items/rk-story-harden-spike-pack-4.toml` and its IntakeRecord. The frozen sha moves: CI, step 1b
+   and new `ci` and `story-item rk-story-harden-spike-pack-4` evidence lines before the paid launch.
+
+Not changed: `red`'s all-hold loop when every criterion already holds (follow-up issue), and the full-suite load flakes
+(#164).
+
+*(Written by Claude in the s8 thread on Ryan's instruction of 2026-12-04.)*

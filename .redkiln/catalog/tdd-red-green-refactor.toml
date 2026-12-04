@@ -1,6 +1,6 @@
 [activity]
 id           = "tdd-red-green-refactor"
-version      = 5   # bumped 2026-11-30 (s8, D21-187: tests_added names the test, never a file path; .redkiln/CHANGELOG.md)
+version      = 6   # bumped 2026-12-04 (s8, D21-188: green pins every criterion red skipped as already holding; .redkiln/CHANGELOG.md)
 stage        = "implement"
 provides     = ["Changeset", "ImplReport"]
 requires     = ["Spec"]
@@ -24,7 +24,7 @@ id      = "red"
 kind    = "agent"
 role    = "implementer"
 for_each = "artifact:Spec.acceptance_criteria"
-inputs  = { task = "Red step of test-driven development for ONE acceptance criterion (ac). Write a test that fails because the behaviour is missing. Do not change production code. List the test in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path. If the criterion already holds, write no test and say so in summary.", ac = "${item}", spec = "artifact:Spec", last = "${red-verify.outputs?}" }
+inputs  = { task = "Red step of test-driven development for ONE acceptance criterion (ac). Write a test that fails because the behaviour is missing. Do not change production code. List the test in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path. If the criterion already holds, write no test and say so in summary: the green step then adds a passing test for it.", ac = "${item}", spec = "artifact:Spec", last = "${red-verify.outputs?}" }
 outputs = "value:ImplReport"
 timeout_secs = "${toolchain.implement_timeout}"
 retry   = { max = 1 }
@@ -54,11 +54,14 @@ inputs  = { report = "${red-verify.outputs}" }
 expr    = "report.failed > 0 and report.passed == 0"
 on_false = { to = "red", max = 2 }
 
+# Dated 2026-12-04 (s8; D21-188, the operator's card): red writes no test for a criterion that already holds, so
+# rk-story-harden-spike-pack-3 ended with no test for AC-6 (the test was the deliverable) and its closure audit failed
+# ac-covered (rc 19). green now adds a passing test for each such criterion; red-check is unchanged.
 [[step]]
 id      = "green"
 kind    = "agent"
 role    = "implementer"
-inputs  = { task = "Green step of test-driven development: change the production code so the failing tests named in red pass, without editing or deleting them. List any test you added in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path.", spec = "artifact:Spec", red = "${red.outputs}", last = "${green-verify.outputs?}", hint = "${green-gate.answer?}" }
+inputs  = { task = "Green step of test-driven development: change the production code so the failing tests named in red pass, without editing or deleting them. Then, for every acceptance criterion in the spec that red wrote no test for because it already held, and whose verification asks for a test, add that test now; it must pass. List every test you added in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path.", spec = "artifact:Spec", red = "${red.outputs}", last = "${green-verify.outputs?}", hint = "${green-gate.answer?}" }
 outputs = "value:ImplReport"
 timeout_secs = "${toolchain.implement_timeout}"
 retry   = { max = 2 }
