@@ -38,3 +38,8 @@
 {"t":"2026-12-09T14:10:36.128Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"deny-baseline-raise","via":"baseline --init","cmd":"git status --short && git log --oneline -1 && git checkout -q -b claude/temper-baseline-windows && node \"…\" baseline --init 2>&1 | tail -8; git diff --stat"}
 {"t":"2026-12-09T14:10:39.993Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"ask","via":"TEMPER_ALLOW_RAISE"}
 {"t":"2026-12-09T14:12:26.072Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"WIP"}
+{"t":"2026-12-09T14:12:27.613Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"","event":"subagent-stop","type":"","msg":true,"transcript":true}
+{"t":"2026-12-09T14:15:30.496Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"","event":"subagent-stop","type":"","msg":true,"transcript":true}
+{"t":"2026-12-09T18:47:32.361Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"skill-loaded","via":"Skill"}
+{"t":"2026-12-09T19:00:27.655Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"deny-shell-write","via":"shell-reader","cmd":"py - <<…"}
+{"t":"2026-12-09T19:01:45.576Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"WIP"}
