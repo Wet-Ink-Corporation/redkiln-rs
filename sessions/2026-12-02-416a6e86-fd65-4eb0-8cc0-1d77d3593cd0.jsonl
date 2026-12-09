@@ -35,3 +35,6 @@
 {"t":"2026-12-09T14:10:20.719Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"gate-start","pid":29756,"timeoutMs":1200000}
 {"t":"2026-12-09T14:10:20.919Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"","event":"subagent-stop","type":"","msg":true,"transcript":true}
 {"t":"2026-12-09T14:10:31.206Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-blocked","reason":"gate","fp":"ab9423281192b534","ms":10479,"cached":true,"pid":29756}
+{"t":"2026-12-09T14:10:36.128Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"deny-baseline-raise","via":"baseline --init","cmd":"git status --short && git log --oneline -1 && git checkout -q -b claude/temper-baseline-windows && node \"…\" baseline --init 2>&1 | tail -8; git diff --stat"}
+{"t":"2026-12-09T14:10:39.993Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"ask","via":"TEMPER_ALLOW_RAISE"}
+{"t":"2026-12-09T14:12:26.072Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"WIP"}
