@@ -353,3 +353,50 @@ fn tdd_green_pins_the_criteria_red_skipped_as_already_holding() {
         );
     }
 }
+
+/// **`tdd`'s agent steps check every path their tests use against the crate's exports.** *(Dated
+/// 2026-12-09, s8; D21-189, the operator's card wi-80960d7c89.)* The 2026-12-09 run of
+/// `rk-story-harden-spike-pack-4` stopped at rc 14 in `implement`: all nine of `red`'s tests imported
+/// `rk_kernel::Pack`, which the crate exports only as `rk_kernel::select::Pack`, so `red-verify`'s
+/// build failed (cargo exit 101) and the walk ended. The implementer card has no shell, so the task
+/// asks for a source check rather than a build. One `red` iteration also listed the placeholder `a`.
+#[test]
+fn tdd_agent_steps_check_test_paths_against_the_crate_exports() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let catalog = Catalog::from_dir(&root.join(".redkiln").join("catalog"))
+        .unwrap_or_else(|e| panic!("the shipped catalog loads: {e}"));
+    let activity = catalog
+        .activities()
+        .iter()
+        .find(|a| a.id == "tdd-red-green-refactor")
+        .unwrap_or_else(|| panic!("PREMISE: the shipped catalog carries `tdd-red-green-refactor`"));
+    let task_of = |step_id: &str| -> String {
+        let step = activity
+            .steps
+            .iter()
+            .find(|s| s.id == step_id)
+            .unwrap_or_else(|| panic!("PREMISE: `tdd` has its `{step_id}` step"));
+        let Some(InputValue::Text(task)) = step.inputs.get("task") else {
+            panic!("PREMISE: `tdd`'s `{step_id}` carries a `task` literal (ADR-0205)");
+        };
+        task.clone()
+    };
+    for step_id in ["red", "green", "refactor"] {
+        let task = task_of(step_id);
+        for phrase in [
+            "pub use re-export",
+            "spell it exactly as exported",
+            "a test that does not compile is not red",
+        ] {
+            assert!(
+                task.contains(phrase),
+                "`tdd`'s `{step_id}` task does not say {phrase:?} (the 2026-12-09 rc 14): {task}"
+            );
+        }
+    }
+    let red = task_of("red");
+    assert!(
+        red.contains("Never list a placeholder name in tests_added"),
+        "`tdd`'s `red` task does not forbid placeholder test names: {red}"
+    );
+}
