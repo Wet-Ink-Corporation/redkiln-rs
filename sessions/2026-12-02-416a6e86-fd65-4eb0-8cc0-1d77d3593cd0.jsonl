@@ -54,3 +54,5 @@
 {"t":"2026-12-09T20:45:10.086Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"temper:rust-reviewer","event":"subagent-stop","type":"temper:rust-reviewer","msg":true,"transcript":true}
 {"t":"2026-12-09T20:45:15.241Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"temper:rust-reviewer","event":"verdict","via":"subagent-stop","agent_id":"a69a541f51c410ff3","verdict":"approved","fp":"1bf2fe264f71705d","stale":false,"findings":3}
 {"t":"2026-12-09T20:46:55.068Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"BLOCKED"}
+{"t":"2026-12-09T20:50:00.038Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"","event":"subagent-stop","type":"","msg":true,"transcript":true}
+{"t":"2026-12-10T04:55:25.615Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"WIP"}
