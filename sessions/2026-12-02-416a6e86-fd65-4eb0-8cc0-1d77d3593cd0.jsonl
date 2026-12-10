@@ -66,3 +66,7 @@
 {"t":"2026-12-10T14:37:39.699Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-blocked","reason":"gate","fp":"7d9a0795b96145f9","ms":1070249,"cached":false,"pid":27904,"steps":{"fmt":15920,"scan":1640,"manifests":1616,"clippy":147313,"test":900086}}
 {"t":"2026-12-10T14:37:53.223Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"WIP"}
 {"t":"2026-12-10T14:41:17.212Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-declared","status":"WIP"}
+{"t":"2026-12-10T14:44:21.283Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"","event":"subagent-stop","type":"","msg":true,"transcript":true}
+{"t":"2026-12-10T20:55:10.977Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"","event":"subagent-stop","type":"","msg":true,"transcript":true}
+{"t":"2026-12-10T20:55:12.584Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"gate-start","pid":31456,"timeoutMs":1200000}
+{"t":"2026-12-10T21:10:53.141Z","sid":"416a6e86-fd65-4eb0-8cc0-1d77d3593cd0","agent":"main","event":"stop-blocked","reason":"gate","fp":"2442eef9c5ad19ee","ms":940540,"cached":false,"pid":31456,"steps":{"fmt":14486,"scan":2405,"manifests":2274,"clippy":19005,"test":900113}}
