@@ -8457,3 +8457,35 @@ Not changed: `red`'s all-hold loop when every criterion already holds (follow-up
 (#164).
 
 *(Written by Claude in the s8 thread on Ryan's instruction of 2026-12-04.)*
+
+## D21-189 · `s8`: `tdd-red-green-refactor@7`'s agent steps check test paths against the crate exports; the story re-minted as `rk-story-harden-spike-pack-5`
+
+**What happened.** `rk-story-harden-spike-pack-4` ran under `tdd@6` from `75eafff` (launch record
+`20261209T040608.811113800Z-run.txt`). It passed triage, specification, design and planning. In `implement`, `red` ran
+for nine criteria and committed nine tests (`d74777d`..`56e6049`), every one in `rk-kernel`'s `tests/it/pack_contract.rs`
+or `rk-cli`'s `tests/it/doctor.rs`. `red-verify` then built the test binary and cargo exited 101: the tests import
+`rk_kernel::Pack`, which the crate exports only as `rk_kernel::select::Pack` (`crates/rk-kernel/src/select.rs:132`;
+E0432, one error, reproduced by building the run tree). A failed `red-verify` is a step failure, not a `red-check`
+false, so the walk ended at rc 14 with 22 of 40 dispatches spent. One `red` iteration (`for_each:8`, `ff668b1`) also
+reported the placeholder `tests_added = ["a"]`. The implementer card (`.redkiln/cards/implementer.json`) has no shell,
+so the agent could not build what it wrote.
+
+**The ruling** (Ryan Britton, 2026-12-09, Weigh-In card wi-80960d7c89, option C):
+1. `tdd-red-green-refactor@7`: the `task` literals of `red`, `green` and `refactor` ask the agent to check every path its
+   test code uses against the `pub` declaration or `pub use` re-export in the crate's source and to spell it exactly as
+   exported, because a test that does not compile is not red and fails the whole walk; `red`'s also forbids placeholder
+   names. The card asked for "build before finishing"; the agent has no shell, so the literal asks for the source check
+   instead. `.redkiln/CHANGELOG.md` row; `catalog::tdd_agent_steps_check_test_paths_against_the_crate_exports` guards it
+   (red against v6); `lane_proof`'s keys re-keyed `@6` → `@7`, responses unchanged.
+2. D21-163's story route, steps 1-3: `PROGRESS.md` row 8 (the operator's), the ref archived at
+   `refs/archive/s8-failed-2026-12-09/rk-story-harden-spike-pack-4`, the store copied to
+   `.git/redkiln/archive/2026-12-09-rk-story-harden-spike-pack-4/`, the live store left in place.
+3. The re-run: `.redkiln/items/rk-story-harden-spike-pack-5.toml` and its IntakeRecord. The frozen sha moves: CI, step 1b
+   and new `ci` and `story-item rk-story-harden-spike-pack-5` evidence lines before the paid launch.
+4. A build failure in `red-verify` looping back to `red` with the compiler output (a mechanism, not a prompt) is a
+   post-M5 backlog issue.
+
+Also decided at the same sitting: the local temper baseline gains a Windows section (wi-3bf0ccc80a, #182), and the AC gates
+are answered `discriminates` one by one, stopping on any criterion with no named test (wi-00a50e1fba).
+
+*(Written by Claude in the s8 thread on Ryan's instruction of 2026-12-09.)*

@@ -1,6 +1,6 @@
 [activity]
 id           = "tdd-red-green-refactor"
-version      = 6   # bumped 2026-12-04 (s8, D21-188: green pins every criterion red skipped as already holding; .redkiln/CHANGELOG.md)
+version      = 7   # bumped 2026-12-09 (s8, D21-189: agent steps check test paths against the crate exports; .redkiln/CHANGELOG.md)
 stage        = "implement"
 provides     = ["Changeset", "ImplReport"]
 requires     = ["Spec"]
@@ -19,12 +19,15 @@ rationale    = "Beck TDD: a failing test per AC pins the behaviour before the im
 # Dated 2026-11-30 (s8; D21-187, the operator's card): the agent steps' task literals said "a bare test path",
 # which the rk-story-harden-spike-pack-2 red step read as a file path (`crates/.../x.rs::name`); nextest
 # matched no test, exited 4, and red-verify failed the run (rc 10). They now ask for the runner's name.
+# Dated 2026-12-09 (s8; D21-189, the operator's card wi-80960d7c89): every red test of rk-story-harden-spike-pack-4
+# imported rk_kernel::Pack (exported only as rk_kernel::select::Pack), red-verify's build failed (cargo exit 101) and the
+# walk ended (rc 14). The implementer card has no shell, so the agent steps now check each path against the exports.
 [[step]]
 id      = "red"
 kind    = "agent"
 role    = "implementer"
 for_each = "artifact:Spec.acceptance_criteria"
-inputs  = { task = "Red step of test-driven development for ONE acceptance criterion (ac). Write a test that fails because the behaviour is missing. Do not change production code. List the test in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path. If the criterion already holds, write no test and say so in summary: the green step then adds a passing test for it.", ac = "${item}", spec = "artifact:Spec", last = "${red-verify.outputs?}" }
+inputs  = { task = "Red step of test-driven development for ONE acceptance criterion (ac). Write a test that fails because the behaviour is missing. Do not change production code. List the test in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path. If the criterion already holds, write no test and say so in summary: the green step then adds a passing test for it. You have no shell, so before you finish check every path your test code uses against its pub declaration or pub use re-export in the crate's source (for Rust, start from the crate's src/lib.rs), and spell it exactly as exported: a test that does not compile is not red, and it fails the whole walk. Never list a placeholder name in tests_added: list only tests you wrote.", ac = "${item}", spec = "artifact:Spec", last = "${red-verify.outputs?}" }
 outputs = "value:ImplReport"
 timeout_secs = "${toolchain.implement_timeout}"
 retry   = { max = 1 }
@@ -61,7 +64,7 @@ on_false = { to = "red", max = 2 }
 id      = "green"
 kind    = "agent"
 role    = "implementer"
-inputs  = { task = "Green step of test-driven development: change the production code so the failing tests named in red pass, without editing or deleting them. Then, for every acceptance criterion in the spec that red wrote no test for because it already held, and whose verification asks for a test, add that test now; it must pass. List every test you added in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path.", spec = "artifact:Spec", red = "${red.outputs}", last = "${green-verify.outputs?}", hint = "${green-gate.answer?}" }
+inputs  = { task = "Green step of test-driven development: change the production code so the failing tests named in red pass, without editing or deleting them. Then, for every acceptance criterion in the spec that red wrote no test for because it already held, and whose verification asks for a test, add that test now; it must pass. List every test you added in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path. You have no shell, so before you finish check every path your test code uses against its pub declaration or pub use re-export in the crate's source (for Rust, start from the crate's src/lib.rs), and spell it exactly as exported: a test that does not compile is not red, and it fails the whole walk.", spec = "artifact:Spec", red = "${red.outputs}", last = "${green-verify.outputs?}", hint = "${green-gate.answer?}" }
 outputs = "value:ImplReport"
 timeout_secs = "${toolchain.implement_timeout}"
 retry   = { max = 2 }
@@ -90,7 +93,7 @@ id      = "refactor"
 kind    = "agent"
 role    = "implementer"
 when    = "rigor >= recommended"
-inputs  = { task = "Refactor step: improve the structure of the change (impl) without changing its behaviour. Every test must stay green. List any test you added in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path.", impl = "${green.outputs}", kb = "kb:refactoring-catalog", last = "${refactor-verify.outputs?}" }
+inputs  = { task = "Refactor step: improve the structure of the change (impl) without changing its behaviour. Every test must stay green. List any test you added in tests_added by the name the test runner prints for it, with no spaces: for Rust, the module path inside the test binary and then the function name (for example parser::rejects_empty_input), never a file path. You have no shell, so before you finish check every path your test code uses against its pub declaration or pub use re-export in the crate's source (for Rust, start from the crate's src/lib.rs), and spell it exactly as exported: a test that does not compile is not red, and it fails the whole walk.", impl = "${green.outputs}", kb = "kb:refactoring-catalog", last = "${refactor-verify.outputs?}" }
 outputs = "value:ImplReport"
 timeout_secs = "${toolchain.implement_timeout}"
 retry   = { max = 1 }
