@@ -8489,3 +8489,35 @@ Also decided at the same sitting: the local temper baseline gains a Windows sect
 are answered `discriminates` one by one, stopping on any criterion with no named test (wi-00a50e1fba).
 
 *(Written by Claude in the s8 thread on Ryan's instruction of 2026-12-09.)*
+
+## D21-190 · `s8`: the file-tool cards say the worktree is nested and ask for relative paths; the story re-minted as `rk-story-harden-spike-pack-6`
+
+**What happened.** `rk-story-harden-spike-pack-5` ran under `tdd@7` from `ab45bbb` (step 1b and CI at `2360832`; launch
+record `20261212T040004.122389900Z-run.txt`). The operator answered `facet.change` with `text` and attached the
+IntakeRecord. In `specification`, `bdd-scenarios@5`'s `adversary` (reviewer card: Read, Glob, Grep; no shell) ran a
+Grep under its worktree that reported `.redkiln\facets.toml`. Its next Grep joined that relative hit to the repository
+root, giving `D:\repos\redkiln-rs\.redkiln\facets.toml` instead of
+`D:\repos\redkiln-rs\.redkiln\worktrees\rk-story-harden-spike-pack-5\.redkiln\facets.toml`. The read was refused,
+and guard 3 failed the dispatch as `NotIsolated { surface: Env }` (`crates/rk-adapter-claude/src/classify.rs`, step
+5b), so the walk ended at rc 17 after 3 dispatches. The child's own transcript (under `CLAUDE_CONFIG_DIR`'s
+`projects/`) shows the one denial. The card already said to stay inside the working directory (D21-180, D21-182).
+The agent was not trying to leave it: because the worktree is nested inside the repository, the repository root looked
+like a plausible base for a relative path.
+
+**The ruling** (Ryan Britton, 2026-12-11, option C):
+1. Every file-tool card (architect, implementer, investigator, reviewer, spec-author) now says that its working directory
+   is a git worktree nested inside the repository, so the copies of `.redkiln`, `crates` and `runbook` at the repository root are outside it. It asks for
+   every Read, Glob and Grep path relative to the working directory, or absolute under it, and says never to build an
+   absolute path by joining a relative search result to any other folder. `cards::file_tool_cards_say_the_worktree_is_nested_and_ask_for_relative_paths`
+   pins the wording. It was red before the cards changed, on all five cards (first line: `architect: the prompt lacks "worktree nested inside the repository"`), and green after, with `cards::` at 8 of 8.
+2. A refused out-of-worktree read re-prompting the step instead of ending the walk is an adapter change, filed as a
+   post-M5 issue. Until then, one such slip still fails the walk.
+
+**The route.** D21-163's story route, steps 1-3, which the operator runs: the ref is to be archived at
+`refs/archive/s8-failed-2026-12-11/rk-story-harden-spike-pack-5`, the worktree and store copied to
+`.git/redkiln/archive/2026-12-11-rk-story-harden-spike-pack-5/`, and the live store left in place. The story is
+re-minted as `rk-story-harden-spike-pack-6`, with an item file and an IntakeRecord that are copies of `-5`'s. The card
+change moves the frozen sha, so step 1b, CI on the new sha, and the `ci` and `story-item` evidence lines are due again
+before the `-6` launch.
+
+*(Written by Claude in the s8 thread on Ryan's instruction of 2026-12-11.)*
