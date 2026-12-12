@@ -150,6 +150,50 @@ fn shipped_cards_are_the_least_privilege_table() {
     );
 }
 
+/// **D21-190: every card with a file tool says its worktree sits inside the repository, and asks
+/// for paths relative to it.** `rk-story-harden-spike-pack-5`'s reviewer joined a relative Grep hit
+/// (`.redkiln\facets.toml`) to the repository root instead of its worktree
+/// (`.redkiln\worktrees\<item>\`); the read was refused and guard 3 failed the walk (rc 17).
+#[test]
+fn file_tool_cards_say_the_worktree_is_nested_and_ask_for_relative_paths() {
+    let dir = workspace_root().join(".redkiln").join("cards");
+    let mut bad: Vec<String> = Vec::new();
+    let mut file_tool_cards = 0_usize;
+    for name in least_privilege_table().keys() {
+        let text =
+            std::fs::read_to_string(dir.join(format!("{name}.json"))).expect("the card reads");
+        let card: serde_json::Value = serde_json::from_str(&text).expect("the card is JSON");
+        let has_file_tool = card
+            .get("tools")
+            .and_then(serde_json::Value::as_array)
+            .is_some_and(|tools| {
+                tools
+                    .iter()
+                    .filter_map(serde_json::Value::as_str)
+                    .any(|t| matches!(t, "Read" | "Glob" | "Grep"))
+            });
+        if !has_file_tool {
+            continue;
+        }
+        file_tool_cards += 1;
+        let prompt = card
+            .get("prompt")
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or_default();
+        for phrase in [
+            "worktree nested inside the repository",
+            "relative to your working directory",
+            "never build an absolute path from a relative search result",
+        ] {
+            if !prompt.contains(phrase) {
+                bad.push(format!("{name}: the prompt lacks {phrase:?}"));
+            }
+        }
+    }
+    assert_eq!(file_tool_cards, 5, "the five file-tool cards (§8h.2)");
+    assert!(bad.is_empty(), "D21-190:\n  {}", bad.join("\n  "));
+}
+
 /// The three `[models]` rows of Record A decision 4: key -> (full id, `accepts_effort`).
 fn models_table() -> BTreeMap<&'static str, (&'static str, bool)> {
     BTreeMap::from([
